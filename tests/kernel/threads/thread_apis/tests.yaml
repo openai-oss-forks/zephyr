@@ -7,6 +7,12 @@ common:
 tests:
   kernel.threads.apis:
     min_flash: 34
+  kernel.threads.apis.posix_switch:
+    platform_allow:
+      - native_sim
+      - native_sim/native/64
+    extra_configs:
+      - CONFIG_USE_SWITCH=y
   kernel.threads.apis.cpu_mask:
     min_flash: 34
     depends_on:

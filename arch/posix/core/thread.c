@@ -51,6 +51,9 @@ void arch_new_thread(struct k_thread *thread, k_thread_stack_t *stack,
 #endif
 
 	thread->callee_saved.thread_status = thread_status;
+#ifdef CONFIG_USE_SWITCH
+	thread->switch_handle = thread;
+#endif
 
 	thread_status->thread_idx = posix_new_thread((void *)thread_status);
 

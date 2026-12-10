@@ -21,6 +21,8 @@
 extern "C" {
 #endif
 
+/** Return the current CPU index on an SMP board. */
+unsigned int posix_cpu_id(void);
 void posix_halt_cpu(void);
 void posix_atomic_halt_cpu(unsigned int imask);
 
