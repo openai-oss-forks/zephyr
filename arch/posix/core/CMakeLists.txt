@@ -5,9 +5,11 @@ zephyr_library_sources(
   cpuhalt.c
   fatal.c
   irq.c
-  swap.c
   thread.c
 )
+
+zephyr_library_sources_ifdef(CONFIG_USE_SWITCH switch.c)
+zephyr_library_sources_ifndef(CONFIG_USE_SWITCH swap.c)
 
 if(CONFIG_ARCH_POSIX_TRAP_ON_FATAL)
   target_sources(native_simulator INTERFACE fatal_trap.c)

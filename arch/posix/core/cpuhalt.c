@@ -23,6 +23,7 @@
 #include "posix_core.h"
 #include "posix_board_if.h"
 #include <zephyr/arch/posix/posix_soc_if.h>
+#include <zephyr/pm/pm.h>
 #include <zephyr/tracing/tracing.h>
 
 #if !defined(CONFIG_ARCH_HAS_CUSTOM_BUSY_WAIT)
@@ -49,6 +50,19 @@ void arch_cpu_atomic_idle(unsigned int key)
 #endif
 	posix_atomic_halt_cpu(key);
 }
+
+#ifdef CONFIG_PM
+/**
+ * If the kernel is in idle mode, take it out
+ */
+void posix_irq_check_idle_exit(void)
+{
+	if (_kernel.idle) {
+		_kernel.idle = 0;
+		pm_system_resume();
+	}
+}
+#endif
 
 #if defined(CONFIG_REBOOT)
 /**

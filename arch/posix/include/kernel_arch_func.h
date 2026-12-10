@@ -25,11 +25,20 @@ static inline void arch_kernel_init(void)
 	soc_per_core_init_hook();
 }
 
+#ifdef CONFIG_USE_SWITCH
+void posix_switch(void *next, void **saved);
+
+static inline void arch_switch(void *next, void **saved)
+{
+	posix_switch(next, saved);
+}
+#else
 static ALWAYS_INLINE void
 arch_thread_return_value_set(struct k_thread *thread, unsigned int value)
 {
 	thread->callee_saved.retval = value;
 }
+#endif
 
 #ifdef __cplusplus
 }
@@ -37,7 +46,7 @@ arch_thread_return_value_set(struct k_thread *thread, unsigned int value)
 
 static inline bool arch_is_in_isr(void)
 {
-	return _kernel.cpus[0].nested != 0U;
+	return arch_curr_cpu()->nested != 0U;
 }
 
 int arch_swap(unsigned int key);

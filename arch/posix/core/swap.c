@@ -17,7 +17,6 @@
 #include "posix_core.h"
 #include <zephyr/irq.h>
 #include "kswap.h"
-#include <zephyr/pm/pm.h>
 
 int arch_swap(unsigned int key)
 {
@@ -101,17 +100,4 @@ void arch_switch_to_main_thread(struct k_thread *main_thread, char *stack_ptr,
 
 	posix_main_thread_start(ready_thread_ptr->thread_idx);
 } /* LCOV_EXCL_LINE */
-#endif
-
-#ifdef CONFIG_PM
-/**
- * If the kernel is in idle mode, take it out
- */
-void posix_irq_check_idle_exit(void)
-{
-	if (_kernel.idle) {
-		_kernel.idle = 0;
-		pm_system_resume();
-	}
-}
 #endif
